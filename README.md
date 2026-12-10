@@ -1,6 +1,6 @@
 # NI Walking Football Federation Website
 
-NIWFF website redevelopment project. The existing public website remains at https://niwalkingfootball.com/ while its recoverable content and assets are archived for the new implementation.
+NIWFF website redevelopment project. The existing public website remains at <https://niwalkingfootball.com/> while its recoverable content and assets are archived for the new implementation.
 
 ## Documentation
 

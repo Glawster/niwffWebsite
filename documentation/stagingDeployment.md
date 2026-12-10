@@ -70,16 +70,20 @@ The website is plain HTML, CSS and JavaScript. No npm build step, rsync or deplo
 
 1. Set up an SSL certificate for `stagingniwf.hillsboroughwalkingfootball.com`, using cPanel AutoSSL or the previously proven Let's Encrypt/acme.sh process.
 2. Test homepage and nested team URL, including a reload:
+
    ```bash
    curl -I https://stagingniwf.hillsboroughwalkingfootball.com/
    curl -I https://stagingniwf.hillsboroughwalkingfootball.com/international-teams/over-60s/
    ```
+
 3. Verify that the Apache access rules actually protect private paths (these should return **403** or **404**, never **200**):
+
    ```bash
    curl -I https://stagingniwf.hillsboroughwalkingfootball.com/.git/config
    curl -I https://stagingniwf.hillsboroughwalkingfootball.com/data/legacySite/2026-11-06/affiliatedClubs.md
    curl -I https://stagingniwf.hillsboroughwalkingfootball.com/REQUIREMENTS.md
    ```
+
 4. Confirm that `/assets/site.js` and `/assets/site.css` are accessible, and that the club search and mobile navigation work.
 5. Ensure Apache honours `AllowOverride` and the appropriate modules. If the protection checks fail, **remove public access to staging** until server configuration is corrected; `noindex` alone does not provide privacy.
 6. Configure cPanel Directory Privacy or HTTP authentication for committee-only review. Carefully merge any cPanel-added `.htaccess` rules with the tracked repository file; a `git pull` may otherwise conflict with uncommitted edits.

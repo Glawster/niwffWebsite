@@ -67,7 +67,6 @@ A future enhancement may automate or partially automate creation of the Facebook
 
 Backlog item — requirements definition and implementation planning required.
 
-
 ### International Teams section (all representative age groups)
 
 Provide a prominent **International Teams** top-level navigation item with an overview page at `/international-teams` and dedicated pages for each current NIWFF representative squad. Do not restrict the section to the existing Over-60 player-profile page.
@@ -111,7 +110,7 @@ Each team page shall support:
 5. Historical staff and squad information is clearly marked by season and is never presented as current without NIWFF approval.
 6. Legacy `/player-profiles` links resolve to relevant new content through a redirect.
 
-#### Status
+#### International Teams status
 
 Backlog item — content model and historical source data prepared; page implementation and NIWFF content approval outstanding.
 
@@ -136,7 +135,6 @@ Status: initial staging UI implemented; approved upcoming events, full historica
 - Future increments: stronger shared rate limiting, duplicate/revision management and club self-service, automated amendment/resubmission correspondence, uploaded logo/poster storage, Facebook event preparation, retention policy and administration backup/restore tests.
 
 Status: initial staging implementation committed; database provisioning, end-to-end tests and approval before public submissions are outstanding.
-
 
 ### Submission amendments and guided club schedules
 

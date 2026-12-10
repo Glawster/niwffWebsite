@@ -2,7 +2,7 @@
 
 ## Purpose and architecture
 
-The NIWFF website is the federation's authoritative information and publication platform. It serves prospective players, affiliated and prospective clubs, international squads, event organisers and the website administration team. Social media complements the website; the approved NIWFF Facebook Group is https://www.facebook.com/groups/602931127880903/ . The Irish FA website is https://www.irishfa.com/ . The general contact address is info@niwalkingfootball.com, displayed as a direct email link on all footers and Contact. Mailbox provisioning and delivery must be verified before production. External federation links appear only under Useful Links on Resources.
+The NIWFF website is the federation's authoritative information and publication platform. It serves prospective players, affiliated and prospective clubs, international squads, event organisers and the website administration team. Social media complements the website; the approved NIWFF Facebook Group is <https://www.facebook.com/groups/602931127880903/>. The Irish FA website is <https://www.irishfa.com/>. The general contact address is info@niwalkingfootball.com, displayed as a direct email link on all footers and Contact. Mailbox provisioning and delivery must be verified before production. External federation links appear only under Useful Links on Resources.
 
 The current implementation combines HTML/CSS/JavaScript public pages with PHP 8.1+ and PDO MySQL/MariaDB submission, review and publication services. The Git checkout remains the cPanel document root, with Apache denying access to repository metadata, migration archives, scripts and project documentation. Database configuration and credentials live outside the web root. No separate build or copy operation is required for normal deployment.
 
@@ -57,7 +57,7 @@ Current implementation permits administrators to revise the submitted public fie
 
 Entry point: Events page, Create an Event button; form route `/submit.php?kind=event`.
 
-### Input and presentation
+### Event input and presentation
 
 - Required: event title, organising club, event type, start date, venue/address, description, private representative name and email, acknowledgement of data use.
 - Optional: end date, start/end times, age groups/eligibility, fees/entry details, registration/information URL and poster URL.
@@ -72,7 +72,7 @@ Future: authenticated club association, time-structured fixtures, uploaded poste
 
 Entry point: Find a Club page, Register My Club button; form route `/submit.php?kind=club`.
 
-### Input and presentation
+### Club input and presentation
 
 - Required: club name, council area, town/location, venue/address, session schedule, age categories and session categories (men's/women's/mixed as relevant), description, private representative name and email, acknowledgement of data use.
 - Optional: membership/session costs, accessibility, website, social media URL and deliberately public club email.

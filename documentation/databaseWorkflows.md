@@ -8,12 +8,15 @@ Deploy by Git pull into the current staging root. Requires PHP 8.1+ with PDO MyS
 
 1. In cPanel **MySQL Databases**, create a dedicated NIWFF staging database and a dedicated database user. Assign only the privileges needed for this database (SELECT, INSERT, UPDATE, DELETE and schema creation for initial import). Do not reuse the HWFC database or account.
 2. Import `scripts/schema.sql` via phpMyAdmin or the MySQL CLI. Example (replace the database/user names with the actual cPanel-prefixed names):
+
    ```bash
    cd ~/public_html/stagingniwf.hillsboroughwalkingfootball.com
    git pull --ff-only
    mysql -u YOUR_DB_USER -p YOUR_DB_NAME < scripts/schema.sql
    ```
+
 3. Create the private configuration outside public_html:
+
    ```bash
    mkdir -p ~/niwff-private
    chmod 700 ~/niwff-private
@@ -21,11 +24,14 @@ Deploy by Git pull into the current staging root. Requires PHP 8.1+ with PDO MyS
    chmod 600 ~/niwff-private/config.php
    nano ~/niwff-private/config.php
    ```
+
    Set the actual DSN, user and password. Leave admin_email/from_email empty until verified email addresses and outbound delivery are available. Never place the config or database dump under the web root or commit credentials.
 4. Create a named administrator account per website admin:
+
    ```bash
    php scripts/createAdmin.php YOUR_USERNAME
    ```
+
    Use a strong unique password; it is read interactively and stored as a hash. No default administrator password is provided. Verify the cPanel PHP CLI uses PHP 8.1 or later.
 5. Go to `https://stagingniwf.hillsboroughwalkingfootball.com/admin/`. Sign in and use the review queue.
 
