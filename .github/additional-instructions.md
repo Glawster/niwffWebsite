@@ -17,4 +17,4 @@ pytest -rs
 php tests/testSchedule.php
 ```
 
-`pytest -rs` runs the Python staging and link checks in `tests/`; it must report no skipped tests. `tests/testSchedule.php` covers guided schedule and venue validation and needs PHP 8.1+ on the path.
+`pytest -rs` runs the Python staging and link checks and the Playwright browser tests in `tests/`; it must report no skipped tests. The browser tests serve the repository with `php -S` and need Playwright (`dev-requirements.txt`) plus Chrome or `playwright install chromium`. `tests/testSchedule.php` covers guided schedule and venue validation and needs PHP 8.1+ on the path.

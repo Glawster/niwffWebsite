@@ -28,10 +28,18 @@ class StagingTests(unittest.TestCase):
                 "international-teams/over-70s/index.html",
                 "news/index.html", "gallery/index.html", "resources/index.html",
                 "about/index.html", "contact/index.html",
+                "rules/index.html", "safeguarding/index.html",
+                "useful-links/index.html",
             ]
             for route in routes:
                 html = (out / route).read_text(encoding="utf-8")
                 self.assertIn('id="site-nav"', html, route)
+                self.assertIn('assets/nav.js"></script>', html, route)
+                # Shared footer: Contact Us column, Rules and Safeguarding always reachable.
+                self.assertIn("<h3>Contact Us</h3>", html, route)
+                self.assertIn('href="/contact/"', html, route)
+                self.assertIn('href="/rules/"', html, route)
+                self.assertIn('href="/safeguarding/"', html, route)
                 self.assertIn('id="app"', html, route)
                 self.assertIn("noindex,nofollow", html, route)
                 self.assertIn('href="mailto:info@niwalkingfootball.com"', html, route)
@@ -40,6 +48,7 @@ class StagingTests(unittest.TestCase):
                 self.assertNotIn("facebook.com", html, route)
                 self.assertNotIn("irishfa.com", html, route)
             self.assertTrue((out / "assets/site.js").is_file())
+            self.assertTrue((out / "assets/nav.js").is_file())
             self.assertTrue((out / "assets/site.css").is_file())
             self.assertTrue((out / "version.css").is_file())
             self.assertTrue((out / "player-profiles/index.html").is_file())
@@ -77,14 +86,15 @@ class StagingTests(unittest.TestCase):
         self.assertIn("602931127880903", js)
         self.assertIn("info@niwalkingfootball.com", js)
         self.assertNotIn("EMAIL_ACTIVE", js)
-        resources = js.split("function resources(){", 1)[1].split("function about(){", 1)[0]
-        self.assertIn("Useful Links", resources)
-        self.assertIn("LINKS.ifa", resources)
-        self.assertIn("LINKS.walking", resources)
-        self.assertIn("LINKS.facebook", resources)
-        self.assertNotIn("LINKS.facebook", js.replace(resources, ""))
-        self.assertNotIn("LINKS.ifa", js.replace(resources, ""))
-        self.assertNotIn("LINKS.walking", js.replace(resources, ""))
+        # External federation links appear only on the Useful Links page.
+        links = js.split("function usefulLinks(){", 1)[1].split("function safeguarding(){", 1)[0]
+        self.assertIn("Useful Links", links)
+        self.assertIn("LINKS.ifa", links)
+        self.assertIn("LINKS.walking", links)
+        self.assertIn("LINKS.facebook", links)
+        self.assertNotIn("LINKS.facebook", js.replace(links, ""))
+        self.assertNotIn("LINKS.ifa", js.replace(links, ""))
+        self.assertNotIn("LINKS.walking", js.replace(links, ""))
         self.assertIn('href="mailto:info@niwalkingfootball.com"', (ROOT / "scripts/portal.php").read_text(encoding="utf-8"))
         self.assertIn('role="tab"', js)
         self.assertTrue((ROOT / "gallery/index.html").is_file())
@@ -93,11 +103,44 @@ class StagingTests(unittest.TestCase):
         js = (ROOT / "assets/site.js").read_text(encoding="utf-8")
         for path in ("/find-a-club/", "/competitions/", "/international-teams/",
                      "/news/", "/resources/", "/about/", "/contact/",
-                     "over-60s", "over-65s", "over-70s"):
+                     "/rules/", "/safeguarding/", "over-60s", "over-65s", "over-70s"):
             self.assertIn(path, js)
-        self.assertIn('aria-expanded', js)
+        for route in ('"/rules"?rules()', '"/useful-links"?usefulLinks()',
+                      '"/safeguarding"?safeguarding()'):
+            self.assertIn(route, js)
+        # The old Rules panel anchor still resolves.
+        self.assertIn('path==="/resources"&&window.location.hash==="#rules"', js)
         self.assertIn('club-query', js)
         self.assertIn("historical", js.lower())
+
+    def testNavigationStructure(self):
+        import re
+        nav = (ROOT / "assets/nav.js").read_text(encoding="utf-8")
+        labels = re.findall(r'label:"([^"]+)"', nav)
+        self.assertEqual(labels, [
+            "Home", "Find a Club", "Events", "The Federation",
+            "About Us", "News", "Photo Albums", "International Teams", "Rules",
+            "Resources & Documents", "Useful Links", "Safeguarding",
+        ])
+        # Contact moves to the footer; it is not a menu entry.
+        self.assertNotIn("/contact/", nav)
+        self.assertIn("aria-expanded", nav)
+        self.assertIn("Escape", nav)
+        self.assertNotIn("NAV", (ROOT / "assets/site.js").read_text(encoding="utf-8"))
+
+    def testWorkflowScreensShareNavigation(self):
+        portal = (ROOT / "scripts/portal.php").read_text(encoding="utf-8")
+        self.assertIn("/assets/nav.js", portal)
+        self.assertIn('id="site-nav"', portal)
+        self.assertIn('id="nav-toggle"', portal)
+
+    def testLegacyRedirectsRetained(self):
+        import re
+        rules = (ROOT / ".htaccess").read_text(encoding="utf-8")
+        for legacy, target in (("player-profiles", "/international-teams/"),
+                               ("latest-news", "/news/"),
+                               ("affiliated-clubs", "/find-a-club/")):
+            self.assertRegex(rules, r"\^" + legacy + r"/\?\$ " + re.escape(target))
 
 
 if __name__ == "__main__":

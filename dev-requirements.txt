@@ -4,3 +4,5 @@ pytest
 pre-commit
 ruff
 # OMP-MANAGED-END
+# Browser acceptance tests (tests/test_navigation.py); needs Chrome or `playwright install chromium`.
+playwright
