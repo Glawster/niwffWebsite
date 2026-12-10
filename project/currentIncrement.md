@@ -1,37 +1,21 @@
-# Current Increment
+# Current increment
 
 ## Objective
-Capture the next admin and public-listing improvements as a tracked backlog for a future implementation increment.
+
+Establish release/2.0 at website version 0.2a1 and capture committee feedback under OMP 0.8.
 
 ## Scope
-- Add an admin workflow to list already approved club records and open them for editing.
-- Add an admin workflow to edit event records after submission/approval.
-- Update event display formatting so public event dates render as `dd/mm/yyyy`.
-- Update calendar day rendering so events are grouped and displayed by club first, then event title.
 
-## Acceptance Work
-- **Admin approved clubs list + edit**
-  - Add an "Approved Clubs" view in admin.
-  - Include search/filter by club name and area.
-  - Provide edit/save flow for approved club payload fields.
-  - Preserve review/audit history when edits are made.
-- **Admin event edit mechanism**
-  - Add an "Events" management view in admin for approved and pending events.
-  - Allow editing event payload fields and saving updates.
-  - Keep status handling (`pending`, `approved`, `changes_requested`, `rejected`, `withdrawn`) intact.
-- **Event date format**
-  - Render event dates in public views as `dd/mm/yyyy`.
-  - Apply consistently in list/timeline cards and calendar-related displays.
-- **Calendar ordering/content**
-  - For each day cell/detail, display event lines as:
-    - `<club name>`
-    - `<event title>`
-  - Sort/group events by club name within the same day.
+Requirements and prompts, architecture decision proposal, meeting record, roadmap and version only. No functional changes in this increment. All requirements ToDo pending review/evidence; existing implemented behaviour must be verified rather than assumed absent.
 
-## Verification Still Required
-- Confirm desired sorting for club names (A-Z vs custom priority).
-- Confirm whether date format applies to admin-only views or public views only.
-- Confirm if historical archived events should be reformatted in the same way.
+## Acceptance work
 
-## Immediate Next Action
-Plan implementation tasks and sequence changes across `admin/index.php`, `api/public.php`, and `assets/site.js`.
+Review index/links and requirement coverage against legacy snapshot; confirm branch version. Next implement 006 and 007, then 008–010 in dependency order. Carry forward prior admin editing/date/calendar work from previous increment snapshot: verify approved club search/edit, event maintenance, public dd/mm/yyyy and calendar group/order by club before release; capture remaining work as separate requirement if not already covered.
+
+## Verification still required
+
+Local branch/tag inventory and manageProject validation, markup lint, existing PHP/Python tests, browser and real DB acceptance. Feature branches diverge from main; compare content and reconcile intended club directory refinements before implementation. Do not merge blindly. Committee dependencies in 013 remain open. Final release version not inferred from branch name.
+
+## Immediate next action
+
+Review requirement 006 and reconcile branch baseline; then set requirement and index to InProgress and implement navigation with regression tests.
