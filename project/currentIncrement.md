@@ -2,20 +2,31 @@
 
 ## Objective
 
-Establish release/0.2 at website version 0.2a1 and capture committee feedback under OMP 0.8.
+Deliver requirement 006, Federation navigation, on release/0.2 at website version 0.2a1.
 
 ## Scope
 
-Requirements and prompts, architecture decision proposal, meeting record, roadmap and version only. No functional changes in this increment. All requirements ToDo pending review/evidence; existing implemented behaviour must be verified rather than assumed absent.
+Shared primary menu (Home, Find a Club, Events, The Federation, Safeguarding) for all public pages and PHP workflow screens; The Federation group with About Us, News, Photo Albums, International Teams, Rules, Resources & Documents and Useful Links; new Rules, Safeguarding and Useful Links pages; Contact Us footer column; existing routes and legacy redirects retained. Approved Rules and Safeguarding content belongs to requirement 011, and home-page emphasis to 007.
 
 ## Acceptance work
 
-Review index/links and requirement coverage against legacy snapshot; confirm branch version. Next implement 006 and 007, then 008–010 in dependency order. Carry forward prior admin editing/date/calendar work from previous increment snapshot: verify approved club search/edit, event maintenance, public dd/mm/yyyy and calendar group/order by club before release; capture remaining work as separate requirement if not already covered.
+- All pages share navigation: `assets/nav.js` renders the menu on 16 public pages and through `page()` in `scripts/portal.php`. Evidence: `tests/test_staging.py` and browser tests over 13 routes plus `/admin/`.
+- Keyboard and touch menus work: browser tests cover Enter, Escape, arrow keys, Tab-away, click outside, phone Menu button, tap to expand, tap to follow and 44px touch targets.
+- Legacy URLs resolve: `/resources/#rules` redirects to `/rules/` (browser test); `.htaccess` redirects unchanged (static test).
+- Rules and Safeguarding remain accessible: fixed menu and footer entries; no visitor preferences exist yet (requirement 009 must keep them unfiltered).
+
+## Verification results
+
+- `pytest -rs` — 15 passed, none skipped (Playwright with installed Chrome; PHP 8.1 built-in server).
+- `php tests/testSchedule.php` passed; `php -l scripts/portal.php` clean; `node --check` on `assets/nav.js` and `assets/site.js` clean.
+- `runLinter .` and `runLinter --markup` clean.
 
 ## Verification still required
 
-Local branch/tag inventory and manageProject validation, markup lint, existing PHP/Python tests, browser and real DB acceptance. Feature branches diverge from main; compare content and reconcile intended club directory refinements before implementation. Do not merge blindly. Committee dependencies in 013 remain open. Final release version not inferred from branch name.
+- Check the menu on the Apache staging site, including the admin and submission screens with the real database, before setting 006 to Completed.
+- Committee review of menu labels and the placeholder Rules and Safeguarding wording.
+- Carried forward from the previous increment: verify approved club search/edit, event maintenance, public dd/mm/yyyy dates and calendar grouping by club before release.
 
 ## Immediate next action
 
-Review requirement 006 and reconcile branch baseline; then set requirement and index to InProgress and implement navigation with regression tests.
+Deploy release/0.2 to staging, complete the staging check for 006, then implement 007.

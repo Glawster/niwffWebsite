@@ -8,18 +8,31 @@ The current implementation combines HTML/CSS/JavaScript public pages with PHP 8.
 
 ## Information architecture
 
-| Page | Purpose |
-| --- | --- |
-| Home | Introduction, find a club, events, representative teams, current news |
-| Find a Club | Searchable club directory, club profiles, Register My Club |
-| Events | Forthcoming monthly calendar, event details, Create an Event, Past Events |
-| International Teams | Age-group squad pages, current squad and management, fixtures, results, historical reports |
-| News | News and match reports |
-| Photos | Photo collections by event and year |
-| Resources | Rules and guidance, Useful Links (Irish FA, walking football, Facebook Group, current live website during staging) |
-| About | Federation purpose, governance, policies |
-| Contact | Federation general enquiries email |
-| Administration | Authenticated review queue, decisions, audit history |
+The primary menu is Home, Find a Club, Events, The Federation and Safeguarding. The Federation opens a list of About Us, News, Photo Albums, International Teams, Rules, Resources & Documents and Useful Links. Contact is reached from the Contact Us footer column, not the menu.
+
+| Page | Route | Purpose |
+| --- | --- | --- |
+| Home | `/` | Introduction, find a club, events, representative teams, current news |
+| Find a Club | `/find-a-club/` | Searchable club directory, club profiles, Register My Club |
+| Events | `/competitions/` | Forthcoming monthly calendar, event details, Create an Event, Past Events |
+| About Us | `/about/` | Federation purpose, governance, policies |
+| News | `/news/` | News and match reports |
+| Photo Albums | `/gallery/` | Photo collections by event and year |
+| International Teams | `/international-teams/` | Age-group squad pages, current squad and management, fixtures, results, historical reports |
+| Rules | `/rules/` | Rules and guidance; official rules once approved |
+| Resources & Documents | `/resources/` | Introduction to the game and approved federation documents |
+| Useful Links | `/useful-links/` | Irish FA, walking football, Facebook Group, current live website during staging |
+| Safeguarding | `/safeguarding/` | Approved safeguarding policy and reporting contacts once published |
+| Contact | `/contact/` | Federation general enquiries email |
+| Administration | `/admin/` | Authenticated review queue, decisions, audit history |
+
+### Shared navigation
+
+`assets/nav.js` is the single definition of the primary menu. Every public page and every PHP workflow screen (through `page()` in `scripts/portal.php`) provides an empty `#site-nav` and a `#nav-toggle` button and loads this script. The Federation is a disclosure button with a list of links rather than an ARIA menu, so the links stay in the normal Tab order and behave the same with mouse, keyboard and touch. Enter or Space toggles it, ArrowDown opens it and focuses the first link, ArrowUp and ArrowDown move between links, and Escape, a click or tap outside, or tabbing away closes it. Below 1020px the Menu button reveals the whole menu and The Federation expands inline. The current page is marked with `aria-current="page"`, and The Federation is highlighted when one of its pages is current. Rules and Safeguarding are fixed menu and footer entries and must not be hidden by visitor preferences.
+
+Existing routes are unchanged. The former Rules panel address `/resources/#rules` redirects to `/rules/`, and the legacy `.htaccess` redirects remain.
+
+Every public page footer has Discover, The Federation and Contact Us columns. Contact Us links to `/contact/` and to the general enquiries email.
 
 Historical collections use the same rolling current year plus four previous calendar years and OLDER tabs, e.g. 2026 | 2025 | 2024 | 2023 | 2022 | OLDER. They roll forward on 1 January UK time. Undated records remain separately identified. Approved events move to history after their end date.
 
