@@ -11,7 +11,7 @@ beyond 0.1a2.
 - 0.1a2: Submission Review, Club Maintenance and Event Maintenance; secure
   amendment links; guided multi-venue weekly schedules; reusable event venues;
   simplified shared footer and Resources Useful Links; nine historical club
-  drafts with a dry-run-first importer (see [release-0.1a2.md](release-0.1a2.md)).
+  drafts with a dry-run-first importer (see [release0.1a2.md](release0.1a2.md)).
 
 ## Deployment gates
 

@@ -5,7 +5,6 @@ NIWFF website redevelopment project. The existing public website remains at <htt
 ## Documentation
 
 - [Website design and approval workflows](documentation/siteDesign.md)
-
 - [Staging build and deployment instructions](documentation/stagingDeployment.md)
 - [Legacy-site content migration model](documentation/contentMigrationModel.md)
 - [Legacy-site review and outstanding decisions](project/reviews/2026-11-06-legacySiteReview.md)
@@ -20,7 +19,12 @@ NIWFF website redevelopment project. The existing public website remains at <htt
 - [Shared repository-layout guidance](documentation/repositoryLayout.md)
 - [Shared testing process](documentation/testingProcess.md)
 - [Shared release process](documentation/howToRelease.md)
-- [Release 0.1 notes](documentation/release-0.1.md)
+- [Shared agent implementation workflow](documentation/agentImplementationWorkflow.md)
+- [Shared linter guide](documentation/linter.md)
+- [Shared optional OMPR runtime deployment](documentation/runtimeDeployment.md)
+- [Shared Textual styling guide (not used by the website)](documentation/tuiStyling.md)
+- [Release 0.1 notes](documentation/release0.1.md)
+- [Release 0.1a2 notes](documentation/release0.1a2.md)
 
 ## Content migration status
 
