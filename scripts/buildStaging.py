@@ -20,8 +20,9 @@ PAGES = [
     "international-teams/over-70s/index.html",
     "news/index.html", "gallery/index.html", "resources/index.html",
     "about/index.html", "contact/index.html",
+    "rules/index.html", "safeguarding/index.html", "useful-links/index.html",
 ]
-FILES = PAGES + ["assets/site.css", "assets/site.js", "version.css"]
+FILES = PAGES + ["assets/site.css", "assets/nav.js", "assets/site.js", "version.css"]
 # Historical routes: preserve publicly linked URLs after cut-over.
 REDIRECTS = {
     "player-profiles": "/international-teams/",

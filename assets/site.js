@@ -1,10 +1,5 @@
 /* NIWFF staging site: content is provisional pending federation verification. */
 "use strict";
-const NAV=[
-  ["/","Home"],["/find-a-club/","Find a Club"],["/competitions/","Events"],
-  ["/international-teams/","International Teams"],["/news/","News"],["/gallery/","Photos"],
-  ["/resources/","Resources"],["/about/","About"],["/contact/","Contact"]
-];
 const LINKS={ifa:"https://www.irishfa.com/",walking:"https://www.irishfa.com/irish-fa-foundation/community-volunteering/walking-football",facebook:"https://www.facebook.com/groups/602931127880903/",email:"info@niwalkingfootball.com"};
 
 const YEAR=Number(new Intl.DateTimeFormat("en-GB",{year:"numeric",timeZone:"Europe/London"}).format(new Date()));
@@ -178,12 +173,30 @@ function gallery(){
  section(notice("Recovered photographs are retained in the archive; their dates, captions and publication permissions must be confirmed before showing individual images.")+archive("gallery",historicalPhotos,storyCards));
 }
 function resources(){
- title("Resources");
- return intro("Playing the game","Resources","An introduction to walking football, how the game works and useful links for players and clubs.")+
+ title("Resources & Documents");
+ return intro("Playing the game","Resources & Documents","An introduction to walking football, federation documents and guidance for players and clubs.")+
  section('<div class="cards">'+card("🚶","Walking, not running","The game adapts the pace of football. Exact interpretations and competition rules should always be checked.","/about/","How it works")+
- card("🤝","Join the community","Find a welcoming place to play and make new connections.","/find-a-club/","Find a club")+
- card("⚽","Walking football rules","Learn about the rules and guidance for playing walking football.","/resources/#rules","Rules and guidance")+'</div>'+
- '<div class="panel" id="rules" style="margin-top:25px"><h2>Rules and guidance</h2><p>Walking football generally limits running and physical contact and may use restrictions on ball height and heading. Specific rules vary between competitions and governing organisations. Official NIWFF competition rules will be linked here when approved.</p></div><div class="panel" style="margin-top:25px"><h2>Useful Links</h2><ul><li><a href="'+LINKS.ifa+'" target="_blank" rel="noopener noreferrer">Irish FA website ↗</a></li><li><a href="'+LINKS.walking+'" target="_blank" rel="noopener noreferrer">Irish FA walking football ↗</a></li><li><a href="'+LINKS.facebook+'" target="_blank" rel="noopener noreferrer">NI Walking Football Facebook Group ↗</a></li><li><a href="https://niwalkingfootball.com/" target="_blank" rel="noopener noreferrer">Current live NIWFF website ↗</a></li></ul></div>');
+ card("⚽","Walking football rules","Learn about the rules and guidance for playing walking football.","/rules/","Rules and guidance")+
+ card("🔗","Useful links","Official football organisations and federation channels.","/useful-links/","Useful links")+'</div>'+
+ '<div class="panel" style="margin-top:25px"><h2>Federation documents</h2><p>Approved NIWFF documents, forms and policies will be listed here once the committee confirms them for publication.</p></div>');
+}
+function rules(){
+ title("Rules");
+ return intro("Playing the game","Rules","How walking football is played and where to find the rules that apply to each competition.")+
+ section(notice("Official NIWFF competition rules, quick reference guidance and referee training information will be published here once approved.")+
+ '<div class="panel"><h2>Rules and guidance</h2><p>Walking football generally limits running and physical contact and may use restrictions on ball height and heading. Specific rules vary between competitions and governing organisations. Official NIWFF competition rules will be linked here when approved.</p></div>');
+}
+function usefulLinks(){
+ title("Useful Links");
+ return intro("The Federation","Useful Links","Official football organisations and NIWFF channels.")+
+ section('<div class="panel"><h2>Useful Links</h2><ul><li><a href="'+LINKS.ifa+'" target="_blank" rel="noopener noreferrer">Irish FA website ↗</a></li><li><a href="'+LINKS.walking+'" target="_blank" rel="noopener noreferrer">Irish FA walking football ↗</a></li><li><a href="'+LINKS.facebook+'" target="_blank" rel="noopener noreferrer">NI Walking Football Facebook Group ↗</a></li><li><a href="https://niwalkingfootball.com/" target="_blank" rel="noopener noreferrer">Current live NIWFF website ↗</a></li></ul></div>');
+}
+function safeguarding(){
+ title("Safeguarding");
+ // Requirement 011 owns the approved content; publish no invented reporting channels here.
+ return intro("Keeping everyone safe","Safeguarding","Safeguarding information for players, volunteers and clubs.")+
+ section(notice("The NIWFF safeguarding policy, named reporting contacts, club responsibilities and codes of conduct will be published here once approved by the committee.")+
+ '<div class="panel"><h2>If someone is in immediate danger</h2><p>Call the emergency services on 999.</p></div>');
 }
 function about(){
  title("About NIWFF");
@@ -191,7 +204,7 @@ function about(){
  section('<div class="section-head"><div><p class="eyebrow">Why we play</p><h2>Fun, fitness and friendship</h2></div></div><div class="cards">'+card("💚","Health & wellbeing","A way to stay active at a manageable pace and enjoy being part of a team.","/find-a-club/","Find a session")+
  card("🤝","Community","Meet others, build friendships and enjoy the social side of football.","/find-a-club/","Find your community")+
  card("⚽","Football for life","An opportunity to keep playing or return to the game in later life.","/resources/","Discover the game")+'</div>')+
- section('<div class="panel"><h2>Federation information</h2><p>Governance details, committee roles, policies, safeguarding and the privacy notice will be published after NIWFF confirms the approved content. The existing site is retained while the replacement is reviewed.</p></div>','soft');
+ section('<div class="panel"><h2>Federation information</h2><p>Governance details, committee roles, policies and the privacy notice will be published after NIWFF confirms the approved content. The existing site is retained while the replacement is reviewed.</p><p>See <a href="/safeguarding/">Safeguarding</a> and <a href="/rules/">Rules</a> for player and club guidance.</p></div>','soft');
 }
 function contact(){
  title("Contact");
@@ -201,8 +214,7 @@ function contact(){
 function notFound(){title("Page not found");return intro("404","Page not found","The page you requested is unavailable.")+section('<p><a href="/" class="btn btn-dark">Return to homepage</a></p>');}
 function render(){
  const teamMatch=path.match(/^\/international-teams\/(over-60s|over-65s|over-70s)$/);
- const view=path==="/"?home():path==="/find-a-club"?clubs():path==="/competitions"?competitions():path==="/international-teams"?international():teamMatch?teamPage(teamMatch[1]):path==="/news"?news():path==="/gallery"?gallery():path==="/resources"?resources():path==="/about"?about():path==="/contact"?contact():notFound();
- document.getElementById("site-nav").innerHTML=NAV.map(([url,name])=>'<a href="'+url+'" '+((path===url.replace(/\/$/,"")||path===url||((path.startsWith("/international-teams/"))&&url==="/international-teams/"))?'aria-current="page"':'')+'>'+name+'</a>').join("");
+ const view=path==="/"?home():path==="/find-a-club"?clubs():path==="/competitions"?competitions():path==="/international-teams"?international():teamMatch?teamPage(teamMatch[1]):path==="/news"?news():path==="/gallery"?gallery():path==="/resources"?resources():path==="/rules"?rules():path==="/useful-links"?usefulLinks():path==="/safeguarding"?safeguarding():path==="/about"?about():path==="/contact"?contact():notFound();
  app.innerHTML=view;
  bindArchives();
  const cal=document.getElementById("event-calendar");
@@ -221,10 +233,6 @@ function render(){
   query.addEventListener("input",update);region.addEventListener("change",update);
  }
 }
-document.getElementById("nav-toggle").addEventListener("click",function(){
- const nav=document.getElementById("site-nav"),open=nav.classList.toggle("open");
- this.setAttribute("aria-expanded",String(open));
-});
 async function loadPublic(){
  try{
   const response=await fetch("/api/public.php",{credentials:"same-origin",cache:"no-store"});
@@ -238,4 +246,5 @@ async function loadPublic(){
   }
  }catch(e){console.warn("NIWFF publication feed unavailable");}
 }
-loadPublic().then(()=>render());
+if(path==="/resources"&&window.location.hash==="#rules")window.location.replace("/rules/");
+else loadPublic().then(()=>render());

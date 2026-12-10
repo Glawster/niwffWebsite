@@ -27,7 +27,7 @@ jobs:
       - name: Lint PHP workflow files
         run: find scripts admin api -name '*.php' -print0 | xargs -0 -n1 php -l && php -l submit.php
       - name: Check JavaScript syntax
-        run: node --check assets/site.js && node --check assets/schedule.js
+        run: node --check assets/nav.js && node --check assets/site.js && node --check assets/schedule.js
       - name: Validate PHP schedule rules
         run: php tests/testSchedule.php
       - name: Validate staging package
