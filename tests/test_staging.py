@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class StagingTests(unittest.TestCase):
-    def test_build_contains_allowed_files_only(self):
+    def testBuildContainsAllowedFilesOnly(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "staging"
             subprocess.run(
@@ -47,7 +47,7 @@ class StagingTests(unittest.TestCase):
             self.assertFalse((out / "REQUIREMENTS.md").exists())
             self.assertFalse((out / ".github").exists())
 
-    def test_repo_root_apache_protects_archives(self):
+    def testRepoRootApacheProtectsArchives(self):
         rules = (ROOT / ".htaccess").read_text(encoding="utf-8")
         for entry in (".git", ".github", "data", "documentation",
                       "project", "scripts", "tests", "output"):
@@ -57,7 +57,7 @@ class StagingTests(unittest.TestCase):
         self.assertIn('X-Robots-Tag', rules)
         self.assertIn('FilesMatch', rules)
 
-    def test_website_version(self):
+    def testWebsiteVersion(self):
         import re
         version = (ROOT / "version.css").read_text(encoding="utf-8")
         self.assertRegex(version, r'--siteVersion:\s*"\d+\.\d+(?:\.\d+)?(?:a\d+)?";')
@@ -68,7 +68,7 @@ class StagingTests(unittest.TestCase):
         self.assertIn(".portal-version::after", css)
         self.assertIn('class="portal-version"', (ROOT / "scripts/portal.php").read_text(encoding="utf-8"))
 
-    def test_archive_and_links(self):
+    def testArchiveAndLinks(self):
         js = (ROOT / "assets/site.js").read_text(encoding="utf-8")
         self.assertIn("length:5", js)
         self.assertIn('concat("older")', js)
@@ -89,7 +89,7 @@ class StagingTests(unittest.TestCase):
         self.assertIn('role="tab"', js)
         self.assertTrue((ROOT / "gallery/index.html").is_file())
 
-    def test_navigation_and_team_routes_in_script(self):
+    def testNavigationAndTeamRoutesInScript(self):
         js = (ROOT / "assets/site.js").read_text(encoding="utf-8")
         for path in ("/find-a-club/", "/competitions/", "/international-teams/",
                      "/news/", "/resources/", "/about/", "/contact/",

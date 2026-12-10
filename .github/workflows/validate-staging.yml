@@ -8,7 +8,7 @@ on:
       - '**/index.html'
       - '404.html'
       - 'scripts/buildStaging.py'
-      - 'tests/testStaging.py'
+      - 'tests/test_staging.py'
       - '.github/workflows/validate-staging.yml'
       - '.htaccess'
       - '**/*.php'
@@ -31,7 +31,7 @@ jobs:
       - name: Validate PHP schedule rules
         run: php tests/testSchedule.php
       - name: Validate staging package
-        run: python3 -m unittest discover -s tests -p 'testStaging.py' -v
+        run: python3 -m unittest discover -s tests -p 'test_staging.py' -v
       - name: Build isolated web directory
         run: python3 scripts/buildStaging.py
       - name: Upload deployment artifact
