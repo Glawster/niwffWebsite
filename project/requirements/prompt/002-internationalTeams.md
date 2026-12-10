@@ -2,7 +2,7 @@
 
 ## Assignment
 
-Implement and verify [requirement 002](../features/002-internationalTeams.md) on release/2.0. Follow .github instructions and shared testing process. Deliver only the specified acceptance criteria and exclusions; resolve listed dependencies before enabling affected production behaviour.
+Implement and verify [requirement 002](../features/002-internationalTeams.md) on release/0.2. Follow .github instructions and shared testing process. Deliver only the specified acceptance criteria and exclusions; resolve listed dependencies before enabling affected production behaviour.
 
 ## Boundaries and evidence
 

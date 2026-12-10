@@ -2,7 +2,7 @@
 
 ## Historical context
 
-Preserved from main before release/2.0 planning; not active status.
+Preserved from main before release/0.2 planning; not active status.
 
 ## Objective
 Capture the next admin and public-listing improvements as a tracked backlog for a future implementation increment.

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Establish release/2.0 at website version 0.2a1 and capture committee feedback under OMP 0.8.
+Establish release/0.2 at website version 0.2a1 and capture committee feedback under OMP 0.8.
 
 ## Scope
 
