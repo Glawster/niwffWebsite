@@ -20,6 +20,7 @@ NIWFF website redevelopment project. The existing public website remains at http
 - [Shared repository-layout guidance](documentation/repositoryLayout.md)
 - [Shared testing process](documentation/testingProcess.md)
 - [Shared release process](documentation/howToRelease.md)
+- [Release 0.1 notes](documentation/release-0.1.md)
 
 ## Content migration status
 
