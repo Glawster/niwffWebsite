@@ -2,7 +2,7 @@
 
 ## Status
 
-ToDo
+InProgress
 
 ## Outcome
 
@@ -35,3 +35,4 @@ Committee meeting 2026-12-10 and subsequent website design discussion.
 ## Change history
 
 - 2026-12-10: created — committee feedback and follow-up design.
+- 2026-12-10: InProgress — shared navigation implemented on release/0.2; staging browser check outstanding.

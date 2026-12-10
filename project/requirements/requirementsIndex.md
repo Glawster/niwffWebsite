@@ -9,7 +9,7 @@ Next available number: 014
 | 003 | [Federation content and archives](features/003-federationContent.md) | Provide official links, contact and historical content. | ToDo | [Prompt](prompt/003-federationContent.md) | Not required |
 | 004 | [Submission administration](features/004-submissionAdministration.md) | Maintain secure approval and publication of club and event records. | ToDo | [Prompt](prompt/004-submissionAdministration.md) | Not required |
 | 005 | [Submission amendments and guided schedules](features/005-submissionAmendments.md) | Support corrections and structured venues and schedules. | ToDo | [Prompt](prompt/005-submissionAmendments.md) | Not required |
-| 006 | [Federation navigation](features/006-federationNavigation.md) | Find information through a simpler top-level menu. | ToDo | [Prompt](prompt/006-federationNavigation.md) | Not required |
+| 006 | [Federation navigation](features/006-federationNavigation.md) | Find information through a simpler top-level menu. | InProgress | [Prompt](prompt/006-federationNavigation.md) | Not required |
 | 007 | [Football for All homepage](features/007-footballForAll.md) | Make grassroots walking football the primary message. | ToDo | [Prompt](prompt/007-footballForAll.md) | Not required |
 | 008 | [Club session classification](features/008-sessionClassification.md) | Capture accurate eligibility and playing opportunities per session. | ToDo | [Prompt](prompt/008-sessionClassification.md) | [ADR-001](../adr/001-sessionPreferences.md) |
 | 009 | [Visitor preferences](features/009-visitorPreferences.md) | Let visitors manage their website experience without an account. | ToDo | [Prompt](prompt/009-visitorPreferences.md) | [ADR-001](../adr/001-sessionPreferences.md) |
