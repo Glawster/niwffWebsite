@@ -17,3 +17,21 @@ Next available number: 014
 | 011 | [Safeguarding and rules](features/011-safeguardingAndRules.md) | Provide clear approved safety and rules information. | ToDo | [Prompt](prompt/011-safeguardingAndRules.md) | Not required |
 | 012 | [Photography and video consent](features/012-photoConsent.md) | Record and honour appropriate individual photo consent. | ToDo | [Prompt](prompt/012-photoConsent.md) | Pending |
 | 013 | [Production readiness](features/013-productionReadiness.md) | Launch under Federation control with validated information. | ToDo | [Prompt](prompt/013-productionReadiness.md) | Not required |
+
+## Prompt index
+
+<!-- OMP-PROMPT-INDEX-BEGIN -->
+- [001-eventPublication](prompt/001-eventPublication.md)
+- [002-internationalTeams](prompt/002-internationalTeams.md)
+- [003-federationContent](prompt/003-federationContent.md)
+- [004-submissionAdministration](prompt/004-submissionAdministration.md)
+- [005-submissionAmendments](prompt/005-submissionAmendments.md)
+- [006-federationNavigation](prompt/006-federationNavigation.md)
+- [007-footballForAll](prompt/007-footballForAll.md)
+- [008-sessionClassification](prompt/008-sessionClassification.md)
+- [009-visitorPreferences](prompt/009-visitorPreferences.md)
+- [010-personalisedContent](prompt/010-personalisedContent.md)
+- [011-safeguardingAndRules](prompt/011-safeguardingAndRules.md)
+- [012-photoConsent](prompt/012-photoConsent.md)
+- [013-productionReadiness](prompt/013-productionReadiness.md)
+<!-- OMP-PROMPT-INDEX-END -->

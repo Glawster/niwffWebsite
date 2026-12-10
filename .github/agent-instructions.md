@@ -1,4 +1,4 @@
-<!-- deployed from Glawster/organiseMyProjects release 0.8 -- do not edit directly -->
+<!-- deployed from Glawster/organiseMyProjects release 0.11a1 -- do not edit directly -->
 # Agent Instructions -- Master Development Guidelines (v2)
 
 ## Table of Contents
@@ -23,10 +23,16 @@
 
 These are master development guidelines for all projects.
 
+Before starting work, make sure the latest OMPR (organiseMyProjects) is installed.
+If the release in this file's `deployed from` header is older than the installed
+release, run `manageProject update` to preview the newer guidance and
+`manageProject update --confirm` to apply it.
+
 Read `documentation/requirementsManagement.md`.
 Read `documentation/repositoryLayout.md` before adding or moving repository content.
 Read `documentation/testingProcess.md` before planning or reviewing tests.
 Read `documentation/howToRelease.md` before planning or reviewing releases.
+Read `documentation/agentImplementationWorkflow.md` before implementing or modifying agent logic.
 
 Project-specific details belong in:
 
@@ -197,6 +203,13 @@ Short style fragments (<10 lines) are acceptable.
 
 Application themes belong in dedicated style resources.
 
+Textual applications must load `myStyles.css` through `App.CSS_PATH`. Keep
+Textual layout, presentation and colour rules in that stylesheet; use inline
+`App.CSS` only for a short, documented exception that cannot be shared.
+An intentional project-specific Textual theme must be stored at
+`styles/projectStyles.css` and loaded through `App.CSS_PATH`; do not place a
+project-owned override at the repository root.
+
 #### Sample Data
 
 Prototype or demonstration data must never be embedded in production views.
@@ -246,6 +259,26 @@ When adding new functionality:
 
 Avoid creating "God classes" that combine views, widgets, styling, sample data,
 business logic and persistence.
+
+### Naming Standard
+
+Use camelCase for every name a project defines: functions, methods, variables,
+parameters, attributes, and keys in config, state and other data files the project
+owns.
+
+The only exceptions are:
+
+- Classes use PascalCase and constants use UPPER_CASE_WITH_UNDERSCORES.
+- Public CLI flags use hyphens, such as `--dry-run`. Give any argparse option that
+  would generate a snake_case attribute an explicit camelCase `dest`.
+- A name keeps its spelling when an external package, protocol or format already
+  defines it and depends on that exact spelling, such as `__init__`, sqlite3's
+  `row_factory`, Textual's `on_click` or a provider's `api_key` field. Keep such
+  names at the boundary and use camelCase for the project's own values, for example
+  `imdbId = data.get("imdb_id")`.
+
+When renaming a persisted key, keep reading the old key as a fallback, prefer the
+camelCase key when both exist, and write only the camelCase key.
 
 ### Code Organisation & Function Naming Pattern
 
@@ -352,13 +385,20 @@ Rules:
 
 ### Shared Runtime Modules
 
-The canonical runtime package is `organiseMyProjects`. Import logging and
-related helpers from that package:
+OMPR means organiseMyProjects; OMP means organiseMyPhotos. Canonical runtime
+sources stay in `organiseMyProjects/`; do not create a sibling runtime package
+in that repository. OMPR tooling imports `organiseMyProjects.logUtils`.
 
-    from organiseMyProjects.logUtils import getLogger, setApplication
+Consumer applications use the managed `ompr/` package deployed by create/update
+or explicitly selected runtime sync:
 
-Do not add a second runtime package named `omp` inside the
-`organiseMyProjects` repository. That name already refers to this project.
+    from ompr.logUtils import getLogger, setApplication
+
+Reserve consumer `ompr/` for OMPR runtime helpers. Keep business logic and UI in
+the application package. Include the runtime package and shell resources in
+application distributions. Existing applications must migrate their imports
+and verify an isolated installation before removing OMPR from runtime
+requirements; ordinary updates report this work rather than changing their code.
 
 ## CLI Design Standards
 
@@ -517,7 +557,8 @@ All CLI applications should:
 
 ### Logging Pattern (logUtils)
 
-All projects must use centralized logging from `organiseMyProjects.logUtils`.
+Consumer applications use centralised logging from deployed `ompr.logUtils`;
+OMPR tooling uses its canonical `organiseMyProjects.logUtils`.
 Do not include "..." manually in log messages. logUtils owns prefixes/suffixes.
 
 #### Application context
@@ -529,7 +570,7 @@ Each project sets its application context once in the root entry point:
 Use the project folder name unless there is a deliberate reason to override it:
 
     from pathlib import Path
-    from organiseMyProjects.logUtils import getLogger, setApplication
+    from ompr.logUtils import getLogger, setApplication
 
     thisApplication = Path(__file__).parent.name
     setApplication(thisApplication)
@@ -548,7 +589,7 @@ Helper modules must not import `thisApplication` from `main.py` and must not red
 
 Use this pattern everywhere outside the entry point:
 
-    from organiseMyProjects.logUtils import getLogger
+    from ompr.logUtils import getLogger
 
     logger = getLogger()
 
@@ -560,7 +601,7 @@ Initialise the application context before importing modules that rely on logging
 
 ``` python
 from pathlib import Path
-from organiseMyProjects.logUtils import getLogger, setApplication
+from ompr.logUtils import getLogger, line, runStart, setApplication
 
 thisApplication = Path(__file__).parent.name
 setApplication(thisApplication)
@@ -591,15 +632,18 @@ def main() -> None:
 
     logger = getLogger(includeConsole=True, dryRun=dryRun)
 
+    runStart()
     logger.doing("starting")
+    line()
     # work here
+    line()
     logger.done("finished")
 ```
 
 Use this in helper modules (do not use `setApplication()` in helper modules):
 
 ``` python
-from organiseMyProjects.logUtils import getLogger
+from ompr.logUtils import getLogger
 
 logger = getLogger()
 ```
@@ -611,6 +655,53 @@ logger = getLogger()
 ```
 
 After context is set, do not pass `name` or `logDir` for normal app logging.
+
+#### Section separators
+
+Call `logUtils.runStart()` once after `setApplication()` and before the first
+application header. It writes a blank line, `>` followed by 80 hyphens and `<`,
+then another blank line, directly to stdout and today's application log file.
+Subcommands must not repeat a marker already emitted by their dispatcher.
+The Bash equivalent is `runStart` from `logUtils.sh`, called after
+`setApplication` and before the script header. Sourcing the helper does not emit
+a marker. Bash `line` provides the same 80-hyphen section separator as
+Python `logUtils.line()`, also writing directly to stdout and the log file.
+
+After the complete command header and immediately before any final summary,
+call `logUtils.line()`. It writes exactly 80 hyphens and a newline directly to
+stdout and today's application log file, without logging records or prefixes.
+Initialise the application context with `setApplication()` first. Use the shared
+helper instead of hand-built separator strings or `logger.info()` separators.
+The public `line()` helper is an explicit exception to module-level domainAction
+naming. Only entry points establish application context; helpers reuse it.
+
+```python
+from ompr import logUtils
+
+logUtils.setApplication("example")
+logger = logUtils.getLogger(includeConsole=True)
+logUtils.runStart()
+logger.doing("starting")
+logUtils.line()
+# Perform the command's work and report details here.
+logUtils.line()
+logger.value("processed", count)
+logger.done("finished")
+```
+
+
+`runLinter` checks conventional Python entry points (`main()`, functions calling
+`setApplication()`, and inline `__main__` guards) that emit `logger.*` headers:
+
+- `LOG-SEC-001`: missing `runStart()` before the first header log call.
+- `LOG-SEC-002`: missing `line()` immediately after the contiguous header logs.
+- `LOG-SEC-003`: missing `line()` before summary logs ending with `logger.done()`.
+
+Direct calls and `logUtils.runStart()` / `logUtils.line()` are recognised.
+Comments and strings do not count. Tests, ordinary helpers and dispatchers with
+no header output are excluded. These are static convention checks: arbitrary
+logger aliases, print-only headers, output delegated to helper functions, and
+Bash scripts are not analysed for section placement.
 
 #### Semantic log methods
 
@@ -681,7 +772,7 @@ External dependencies must fail fast. Never silently replace `logUtils`:
 ``` python
 # Do not do this
 try:
-    from organiseMyProjects.logUtils import getLogger, setApplication
+    from ompr.logUtils import getLogger, setApplication
 except Exception:
     import logging
 ```
@@ -689,7 +780,7 @@ except Exception:
 Use this instead:
 
 ``` python
-from organiseMyProjects.logUtils import getLogger
+from ompr.logUtils import getLogger
 ```
 
 If `setApplication()` has not been called before `getLogger()` is used without an explicit name, the program must raise a `RuntimeError`. This is intentional.
@@ -699,7 +790,7 @@ Do not call `logging.basicConfig()` in application modules.
 #### `drawBox()` for prominent log entries
 
 ``` python
-from organiseMyProjects.logUtils import drawBox
+from ompr.logUtils import drawBox
 
 drawBox("Sync complete\n3 updated, 0 failed", logger=logger)
 ```
@@ -711,7 +802,7 @@ Bash scripts must source `logUtils.sh` from the `organiseMyProjects` package.
 ##### Sourcing and initialisation
 
 ``` bash
-source "$(python3 -c 'import organiseMyProjects, os; print(os.path.dirname(organiseMyProjects.__file__))')/logUtils.sh"
+source "${applicationRoot}/ompr/logUtils.sh"
 setApplication "myScript"
 ```
 
@@ -799,7 +890,7 @@ Rules:
 
 - Use JSON objects, not `key=value` files\
 - Preserve existing and unknown keys when updating config\
-- Use clear, stable key names such as `source`, `month`, or `groupName`\
+- Use clear, stable camelCase key names such as `source`, `month`, or `groupName`\
 - Validate config values before using them\
 - Create the config directory only when writing config\
 - Preference updates, such as saving a `--source` override, may be written even during dry-run\
